@@ -110,7 +110,7 @@ def create_report(prediction, inputs):
     pdf.build(content)
     return buffer.getvalue()
 
-# ---------------- SHARED PREDICTION FUNCTION ----------------
+#  SHARED PREDICTION FUNCTION
 def predict(input_df):
     try:
         # Always use the exact feature order from training
@@ -202,15 +202,14 @@ elif page == "Single Prediction":
             columns = st.columns(4)
             for col, feature in zip(columns, features[i:i + 4]):
                 with col:
-                    try:
-                        default_value = float(medians.get(feature, 0.0))
-                    except (TypeError, ValueError):
-                        default_value = 0.0
-
+                   # try:
+                    #    default_value = float(medians.get(feature, 0.0))
+                    #except (TypeError, ValueError):
+                     #   default_value = 0.0
                     values[feature] = st.number_input(
                         feature,
-                        value=default_value,
-                        format="%.5f"
+                        #value=default_value,
+                        format="%.4f"
                     )
 
         submitted = st.form_submit_button("Predict")
@@ -407,6 +406,6 @@ elif page == "About":
 # ---------------- FOOTER ----------------
     
 st.markdown(
-    '<div class="footer">Breast Cancer Detection | College Project</div>',
+    '<div class="footer">Breast Cancer Detection |Minor Project</div>',
     unsafe_allow_html=True
 )
